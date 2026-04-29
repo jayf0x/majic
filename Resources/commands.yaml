@@ -1,0 +1,15 @@
+- label: Copy Path
+  command: echo {file} | pbcopy
+  enabled: true
+
+- label: Open in VS Code
+  command: open -a 'Visual Studio Code' {file}
+  enabled: true
+
+- label: Make Executable
+  command: chmod +x {file}
+  enabled: true
+
+- label: Compress Video
+  command: ffmpeg -i {file} -crf 28 {file}_compressed.mp4
+  enabled: true
