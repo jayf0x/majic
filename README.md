@@ -2,6 +2,8 @@
 
 Menu bar app that installs custom right-click actions into macOS Services — no signing, no app extensions, no Xcode required.
 
+<img src="./assets/preview.png" width="70%" />
+
 ## Build
 
 ```bash
