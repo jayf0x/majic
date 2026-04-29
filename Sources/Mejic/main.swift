@@ -17,7 +17,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let contentView = ContentView().environmentObject(store)
         popover = NSPopover()
-        popover.contentSize = NSSize(width: 580, height: 440)
+        popover.contentSize = NSSize(width: 700, height: 460)
         popover.behavior = .transient
         popover.contentViewController = NSHostingController(rootView: contentView)
 
