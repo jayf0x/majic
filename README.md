@@ -4,34 +4,59 @@ Menu bar app that installs custom right-click actions into macOS Services — no
 
 <img src="./assets/preview.png" width="70%" />
 
-## Build
+## Install
+
+### Homebrew (recommended)
 
 ```bash
+brew install jayf0x/majic/mejic
+```
+
+Uninstall:
+
+```bash
+brew uninstall mejic && brew untap jayf0x/majic
+```
+
+### mise
+
+```bash
+mise use -g github:jayf0x/majic
+```
+
+Uninstall:
+
+```bash
+mise uninstall github:jayf0x/majic && mise rm github:jayf0x/majic
+```
+
+### DMG
+
+Download `Mejic-<version>.dmg` from the [latest release](https://github.com/jayf0x/majic/releases/latest), open it, drag **Mejic.app** to **Applications**, then right-click → Open to bypass Gatekeeper on first launch.
+
+Uninstall: delete `/Applications/Mejic.app`.
+
+### Auto-start on login
+
+After installing via brew or mise:
+
+```bash
+osascript -e 'tell application "System Events" to make login item at end with properties {path:"'"$(which Mejic)"'", hidden:false}'
+```
+
+Remove from login items:
+
+```bash
+osascript -e 'tell application "System Events" to delete login item "Mejic"'
+```
+
+## Build from source
+
+```bash
+git clone https://github.com/jayf0x/majic
+cd majic
 swift build -c release
-```
-
-Binary lands at `.build/release/Mejic`.
-
-## Run
-
-```bash
 .build/release/Mejic
-```
-
-A terminal icon appears in the menu bar. Click it to open the command editor.
-
-## Add to Login Items
-
-So Mejic launches automatically on login:
-
-1. Open **System Settings → General → Login Items & Extensions**
-2. Click **+** under "Open at Login"
-3. Navigate to `.build/release/Mejic` and add it
-
-Or from the terminal (macOS 13+):
-
-```bash
-osascript -e 'tell application "System Events" to make login item at end with properties {path:"/path/to/.build/release/Mejic", hidden:false}'
 ```
 
 ## How It Works
@@ -70,17 +95,6 @@ Config lives at `~/.config/mejic/commands.yaml`:
 
 **Quoting tip:** do not wrap `{file}` in single quotes — it already gets double-quoted. Shell-escape other arguments normally.
 
-**The generated bash wrapper:**
-
-```bash
-for f in "$@"
-do
-    YOUR COMMAND WITH "${f}"
-done
-```
-
-Multi-select in Finder runs the command once per file.
-
 ## Examples
 
 | What | Command |
@@ -96,13 +110,23 @@ Multi-select in Finder runs the command once per file.
 
 ```
 Sources/Mejic/
-  main.swift          — NSApplication entry, menu bar + popover
-  ConfigStore.swift   — YAML read/write, ObservableObject
+  main.swift           — NSApplication entry, menu bar + popover
+  ConfigStore.swift    — YAML read/write, ObservableObject
   WorkflowWriter.swift — generates .workflow bundles
-  ContentView.swift   — SwiftUI editor UI
+  ContentView.swift    — SwiftUI editor UI
 Resources/
-  commands.yaml       — example config (copied to ~/.config/mejic/ on first launch)
+  commands.yaml        — example config (copied to ~/.config/mejic/ on first launch)
+scripts/
+  build-dmg.sh         — builds Mejic.app + DMG installer
+  Info.plist           — app bundle metadata template
+homebrew-tap/          — separate repo: github.com/jayf0x/homebrew-majic
+  Formula/mejic.rb
 ```
 
 ## Help
-To add more items to Finder Right-click context menu: `defaults write -g NSServicesMinimumItemCountForContextSubmenu -int 999`
+
+To add more items to Finder right-click context menu:
+
+```bash
+defaults write -g NSServicesMinimumItemCountForContextSubmenu -int 999
+```
