@@ -69,6 +69,14 @@ final class HotkeyManager {
         DispatchQueue.main.async { self.runOnFinderSelection(cmd.command) }
     }
 
+    func runDirect(_ command: String) {
+        let task = Process()
+        task.launchPath = "/bin/bash"
+        task.arguments = ["-c", command]
+        task.environment = ProcessInfo.processInfo.environment
+        try? task.run()
+    }
+
     // MARK: - Private
 
     private func unregisterAll() {

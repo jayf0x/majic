@@ -55,6 +55,7 @@ struct ContentView: View {
             Spacer()
             Text("Shortcut").frame(width: 100, alignment: .center).font(.caption).foregroundColor(.secondary)
             Text("").frame(width: 24)
+            Text("").frame(width: 24)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 4)
@@ -102,6 +103,18 @@ private struct CommandRow: View {
 
             ShortcutField(shortcut: $cmd.shortcut)
                 .frame(width: 100)
+
+            Button {
+                HotkeyManager.shared.runDirect(cmd.command)
+            } label: {
+                Image(systemName: "play.fill")
+                    .font(.system(size: 9))
+                    .foregroundColor(.secondary)
+            }
+            .buttonStyle(.plain)
+            .frame(width: 24)
+            .disabled(cmd.command.contains("{file}"))
+            .help(cmd.command.contains("{file}") ? "Select a file in Finder first — use the shortcut key instead" : "Run command")
 
             Button(action: onDelete) {
                 Image(systemName: "trash")
