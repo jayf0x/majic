@@ -1,9 +1,21 @@
 #!/bin/bash
 set -e
 
-VERSION="${1:-0.1.0}"
+# Get the last tag and increment version
+LAST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.0.0")
+LAST_VERSION="${LAST_TAG#v}"
+
+# Parse version components
+IFS='.' read -r MAJOR MINOR PATCH <<< "$LAST_VERSION"
+PATCH=$((PATCH + 1))
+
+# Allow override via first argument
+VERSION="${1:-${MAJOR}.${MINOR}.${PATCH}}"
+
 ZIP_ARCHIVE="Mejic-${VERSION}-arm64.zip"
 DMG_ARCHIVE="Mejic-${VERSION}.dmg"
+
+echo "→ Incrementing version from ${LAST_VERSION} to ${VERSION}"
 
 echo "→ Building release binary..."
 swift build -c release
